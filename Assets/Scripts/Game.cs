@@ -911,7 +911,9 @@ namespace Jelly
             var ptr = Pointer.current;
             bool down = ptr != null && ptr.press.isPressed;
             Vector2 pos = ptr != null ? ptr.position.ReadValue() : Vector2.zero;
-            bool pressed = down && !pointerWasDown, released = !down && pointerWasDown;
+            // per-frame flags catch a quick tap whose press and release land in the same frame
+            bool pressed = ptr != null && (ptr.press.wasPressedThisFrame || (down && !pointerWasDown));
+            bool released = ptr != null && (ptr.press.wasReleasedThisFrame || (!down && pointerWasDown));
             pointerWasDown = down;
             if (ptr != null && ScreenToWorld(pos, out var wp)) pointerWorld = wp;
 

@@ -815,6 +815,7 @@ namespace Jelly
                 h.labelT.position = h.pos + new Vector3(0, 0.34f + h.dome.localScale.y * 0.82f + 0.45f, -0.25f);
                 h.labelT.rotation = camRot;
                 h.label.color = h.owner < 0 ? Hex("#f2eefa") : Color.Lerp(Color.white, Col(h.owner), 0.12f);
+                h.label.enabled = state != GameState.Title;
                 // selection ring
                 bool on = state == GameState.Play || state == GameState.Intro;
                 bool selected = on && (sel.Contains(h) || tapSel == h);
